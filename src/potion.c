@@ -2590,7 +2590,7 @@ potion_dip(struct obj *obj, struct obj *potion)
 
     if (potion->otyp == POT_ACID && obj->otyp == CORPSE
         && obj->corpsenm == PM_LICHEN) {
-          pline("%sの縁が%sになった.", The(cxname(obj)),
+          pline("%sの縁が%sになった.", cxname(obj),
               Blind ? "しわしわ"
                   : potion->odiluted ? hcolor(NH_ORANGE)
                               : hcolor(NH_RED));

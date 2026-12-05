@@ -2196,7 +2196,7 @@ revive_corpse(struct obj *corpse)
                                  : Monnam(mtmp),
                           effect);
                 } else {
-                    pline("%sは煙の中に%s消えた!", The(cname), effect);
+                    pline("%sは煙の中に%s消えた!", cname, effect);
                 }
             }
             (void) maybe_set_terrain_effects(mtmp, 0);

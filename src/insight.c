@@ -1667,8 +1667,8 @@ attributes_enlightenment(
                     terrain = (save_BLev & FROMOUTSIDE) != 0L;
 
             Sprintf(buf, "%s%s%s",
-                    trapped ? " if not trapped" : "",
-                    (trapped && terrain) ? " and" : "",
+                    trapped ? "（拘束されていなければ）" : "",
+                    (trapped && terrain) ? "かつ" : "",
                     terrain ? if_surroundings_permitted : "");
             enl_msg(You_, "", "", "浮遊できる", buf);
         }
@@ -1737,12 +1737,12 @@ attributes_enlightenment(
     if (u.uhitinc) {
         (void) enlght_combatinc("to hit", u.uhitinc, final, buf);
         if (iflags.tux_penalty && !Upolyd)
-            Sprintf(eos(buf), " %s your suit's penalty",
-                    (u.uhitinc < 0) ? "increasing"
+            Sprintf(eos(buf), "（鎧のペナルティを%s）",
+                    (u.uhitinc < 0) ? "増加させている"
                     : (u.uhitinc < 4 * gu.urole.spelarmr / 5)
-                      ? "partly offsetting"
-                      : (u.uhitinc < gu.urole.spelarmr) ? "nearly offsetting"
-                        : "overcoming");
+                      ? "部分的に相殺している"
+                      : (u.uhitinc < gu.urole.spelarmr) ? "ほぼ相殺している"
+                        : "完全に打ち消している");
         you_have(buf, "");
     }
     if (u.udaminc)
