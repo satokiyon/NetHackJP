@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
 /* $NHDT-Header: NetHack 5.0 insight.c 2026/06/20_22:26:43 NetHack-5.0:1.141 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /* Copyright (c) Michael Allison, 2024.                           */
@@ -270,7 +270,7 @@ trap_predicament(char *outbuf, int final, boolean wizxtra)
         Sprintf(outbuf, "%sに沈みつつある", final ? "溶岩" : hliquid("lava"));
         break;
     case TT_INFLOOR:
-        Sprintf(outbuf, "%sに埋まっている", the(surface(u.ux, u.uy)));
+        Sprintf(outbuf, "%sに埋まっている", surface(u.ux, u.uy));
         break;
     default: /* TT_BEARTRAP, TT_PIT, or TT_WEB */
         Strcpy(outbuf, "罠にかかっている");
