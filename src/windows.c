@@ -1814,7 +1814,7 @@ choose_classes_menu(const char *prompt,
            de-selected in order to select anything else */
         add_menu(win, &nul_glyphinfo, &any, 'A', 0,
                  ATR_NONE, clr, buf, MENU_ITEMFLAGS_SKIPINVERT);
-        if (!strcmp(prompt, "Autopickup what?")) {
+        if (!strcmp(prompt, "何を自動的に拾いますか?")) {
             add_menu_str(win,
                    "注: 何も選択しない場合は \"all\"（すべて）が指定されたとみなされます。");
             /* for 'O', "toggle" should be intuitive; for 'm O', it would
