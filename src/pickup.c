@@ -291,7 +291,7 @@ query_classes(
                         where = !strcmp(action, "pick up") ? "ここに"
                                 : !strncmp(action, "take out", 8) ? "中に" : "";
                     if (*where)
-                        There("%cが%sない.", sym, where);
+                        pline("%s '%c' はない.", where, sym);
                     else
                         You("%cは持っていない.", sym);
                     not_everything = TRUE;
@@ -1759,9 +1759,9 @@ carry_count(struct obj *obj,            /* object to pick up... */
         suffx = "";
     }
     if (gi.invent || umoney) {
-        There("%sが%sにあるが、%s%s。", obj_nambuf, where, prefx1, suffx);
+        pline("%sが%sにあるが、%s%s.", obj_nambuf, where, prefx1, suffx);
     } else {
-        There("%sが%sにあるが、%s%sない。", obj_nambuf, where, prefx1, verb);
+        pline("%sが%sにあるが、%s%sない.", obj_nambuf, where, prefx1, verb);
     }
 
     /* *wt_after = iw; */

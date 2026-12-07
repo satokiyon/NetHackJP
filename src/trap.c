@@ -5525,7 +5525,7 @@ try_disarm(
     }
     /* We might be forced to move onto the trap's location. */
     if (sobj_at(BOULDER, ttmp->tx, ttmp->ty) && !Passes_walls && !under_u) {
-        There("進路に巨大な岩がある.");
+        pline("進路に巨大な岩がある.");
         return 0;
     }
     /* duplicate tight-space checks from test_move */
