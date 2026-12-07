@@ -415,7 +415,7 @@ dosit(void)
         else if (Levitation)
             You("その場でひっくり返った.");
         else
-            You("気がごみだ。");
+            You("空中に座っている.");
         return ECMD_OK;
     } else if (u.ustuck && !sticks(gy.youmonst.data)) {
         /* holding monster is next to hero rather than beneath, but
@@ -450,7 +450,7 @@ dosit(void)
             else
                 You("%sの上に座った.", xname(obj));
             if (obj->otyp == CORPSE && amorphous(&mons[obj->corpsenm]))
-                pline("たとうやぐら。");
+                pline("ぐにゃぐにゃしている...");
             else if (obj->otyp == CREAM_PIE) {
                  if (!Deaf) {
                    Soundeffect(se_squelch, 30);
