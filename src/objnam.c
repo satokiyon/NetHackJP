@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 objnam.c 2026/11/02_21:05:17 NetHack-5.0:1.474 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2011. */
@@ -1822,7 +1822,7 @@ doname_base(
 
         if (price > 0L)
             record_price_quote(obj->otyp, price / obj->quan, TRUE);
-    } else if (iflags.pricequotes && !objects[obj->otyp].oc_name_known) {
+    } else if (iflags.pricequotes && !objects[obj->otyp].oc_name_known && dknown) {
         append_price_quote(bp, &bp_eos, obj->otyp);
     }
 
@@ -3024,6 +3024,25 @@ Ysimple_name2(struct obj *obj)
     *s = highc(*s);
     return s;
 }
+/* returns "[your ]xname(obj)" or "my xname(obj)" or "the xname(obj)" */
+char *
+my_your_name(struct obj *obj)
+{
+    char *s = cxname(obj);
+
+    /* leave off "your" for most of your artifacts, but prepend
+     * "your" for unique objects and "foo of bar" quest artifacts */
+    if (!carried(obj) || !obj_is_pname(obj)
+        || obj->oartifact >= ART_ORB_OF_DETECTION) {
+        char *outbuf = my_your(nextobuf(), obj);
+        int space_left = BUFSZ - 1 - Strlen(outbuf);
+
+        s = strncat(outbuf, s, space_left);
+    }
+
+    return s;
+}
+
 
     /*
      * FIXME:

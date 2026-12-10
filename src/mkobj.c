@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-29. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
 /* $NHDT-Header: NetHack 5.0 mkobj.c 2026/08/18_14:24:35 NetHack-5.0:1.338 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -1772,6 +1772,7 @@ bless(struct obj *otmp)
         (void) stop_timer(FIG_TRANSFORM, obj_to_any(otmp));
     if (otmp->lamplit)
         maybe_adjust_light(otmp, old_light);
+    maybe_reset_magic_key(otmp);
     return;
 }
 
@@ -1789,6 +1790,7 @@ unbless(struct obj *otmp)
         otmp->owt = weight(otmp);
     if (otmp->lamplit)
         maybe_adjust_light(otmp, old_light);
+    maybe_reset_magic_key(otmp);
 }
 
 void
@@ -1827,6 +1829,7 @@ curse(struct obj *otmp)
     }
     if (otmp->lamplit)
         maybe_adjust_light(otmp, old_light);
+    maybe_reset_magic_key(otmp);
     return;
 }
 
@@ -1846,6 +1849,7 @@ uncurse(struct obj *otmp)
         (void) stop_timer(FIG_TRANSFORM, obj_to_any(otmp));
     if (otmp->lamplit)
         maybe_adjust_light(otmp, old_light);
+    maybe_reset_magic_key(otmp);
     return;
 }
 
