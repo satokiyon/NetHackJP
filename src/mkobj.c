@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
 /* $NHDT-Header: NetHack 5.0 mkobj.c 2026/08/18_14:24:35 NetHack-5.0:1.338 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -1379,12 +1379,12 @@ long
 rider_revival_time(struct obj *body, boolean retry)
 {
     long when;
-    long minturn = retry ? 3L : (body->corpsenm == PM_DEATH) ? 6L : 12L;
+    long minturn = retry ? 3L : (body->corpsenm == PM_DEATH) ? 12L : 18L;
 
-    /* Riders have a 1/3 chance per turn of reviving after 12, 6, or 3 turns.
+    /* Riders have a 1/4 chance per turn of reviving after 12, 6, or 3 turns.
        Always revive by 67. */
     for (when = minturn; when < 67L; when++)
-        if (!rn2(3))
+        if (!rn2(4))
             break;
     return when;
 }

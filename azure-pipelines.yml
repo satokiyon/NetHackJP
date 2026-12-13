@@ -1,4 +1,4 @@
-# Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10.
+# Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14.
 # $NHDT-Header: NetHack 5.0 azure-pipelines.yml 2026/09/25_13:07:53 NetHack-5.0:1.119 $
 # Copyright (c) Michael Allison 2020.
 # NetHack may be freely redistributed.  See license for details.
@@ -207,7 +207,9 @@ steps:
   workingDirectory: $(Agent.BuildDirectory)/$(netHackPath)
 
 - bash: |
-    brew install groff
+    ls -d /Applications/Xcode*
+    sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
+    xcodebuild -version
     cd sys/unix
     sh setup.sh hints/macos.501
     cd ../..

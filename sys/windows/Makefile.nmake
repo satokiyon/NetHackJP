@@ -1,4 +1,4 @@
-# Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10.
+# Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14.
 # $NHDT-Header: NetHack 5.0 Makefile.nmake 2026/09/30_15:27:14 NetHack-5.0:1.471 $
 # Copyright (c) Michael Allison, 2026
 # Copyright (c) NetHack Development Team 1993-2026
@@ -11,7 +11,7 @@
 #       MS Visual Studio Visual C++ compiler
 #
 #       Visual Studio Compilers Tested:
-#            - Microsoft Visual Studio Community 2022 v 17.14.45
+#            - Microsoft Visual Studio Community 2022 v 17.14.46
 #            - Microsoft Visual Studio Community 2026 v 18.13.0
 #
 #==============================================================================

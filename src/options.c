@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-10. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-14. */
 /* $NHDT-Header: NetHack 5.0 options.c 2026/09/30_14:47:34 NetHack-5.0:1.799 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2008. */
@@ -9389,7 +9389,7 @@ show_menu_controls(winid win, boolean dolist)
         putstr(win, 0, "");
         Sprintf(buf, mc_fmt, "検索",
                 visctrl(get_menu_cmd_key(MENUCMD_SEARCH)),
-            "対象文字列を入力して一致項目を反転");
+                "対象文字列を入力して一致項目を反転");
         putstr(win, 0, buf);
         /* separator before hardcoded */
         putstr(win, 0, "");
