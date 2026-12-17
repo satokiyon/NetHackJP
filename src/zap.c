@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-16. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
 /* $NHDT-Header: NetHack 5.0 zap.c 2026/06/20_16:31:15 NetHack-5.0:1.601 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -6461,14 +6461,10 @@ makewish(void)
         livelog_printf(LL_WISH, "願い事をするのを拒否した");
         return;
     } else if (otmp == &pseudoobj[pseudo_terrain]) {
-        /* wizard mode terrain wish: skip livelogging, etc */
         /* don't return; drop down to tally_wish() */
     } else if (otmp == &pseudoobj[pseudo_failedwish]) {
-       /* placeholder: livelog_printf(LL_WISH,
-                                      "tried, but failed to make a wish"); */
         /* don't return; drop down to tally_wish() */
     } else if (otmp == &pseudoobj[pseudo_failedterrain]) {
-        /* wizard mode terrain wish: skip livelogging, etc */
         /* don't return; drop down to tally_wish() */
     }
 
@@ -6527,24 +6523,22 @@ tally_wish(char *bufcpy, struct obj *otmp, long oldwishconduct[3])
             Snprintf(wish, sizeof wish, "願ったのは\"%s\"", bufcpy);
         }
 
-        if (!u.uconduct.wishes++)
+        if (!u.uconduct.wishes++) {
             livelog_printf((LL_CONDUCT | LL_WISH | maybe_LL_arti),
                            "初めて願い事をした - %s", wish);
-        else if (oldwishconduct[1] < u.uconduct.wisharti)
+        } else if (oldwishconduct[1] < u.uconduct.wisharti) {
             livelog_printf((LL_CONDUCT | LL_WISH | LL_ARTIFACT),
                            "%sアーティファクトを願った - %s",
                            !oldwishconduct[1] ? "初めて" : "", wish);
-
-/* remove the comment markers to livelog every wish */
-/*
-        else if (oldwishconduct[0] < u.uconduct.wishes)
+        } else if (oldwishconduct[0] < u.uconduct.wishes) {
             livelog_printf((LL_CONDUCT | LL_WISH | maybe_LL_arti),
-                           "made a wish - %s", wish);
-*/
+                           "願い事をした - %s", wish);
+        }
 
-        if (oldwishconduct[2] < u.uconduct.failed_wishes)
+        if (oldwishconduct[2] < u.uconduct.failed_wishes) {
             livelog_printf((LL_WISH | maybe_LL_arti),
                            "願い事が失敗した - %s", wish);
+        }
 
         /* TODO? maybe generate a second event describing what was received
          * since these just echo player's request rather than show actual

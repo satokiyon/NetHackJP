@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
 /* $NHDT-Header: NetHack 5.0 insight.c 2026/06/20_22:26:43 NetHack-5.0:1.141 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /* Copyright (c) Michael Allison, 2024.                           */
@@ -2164,10 +2164,10 @@ show_conduct(int final)
             Sprintf(eos(buf), "%sに使用）",
                 (u.uconduct.wisharti == 1L) ? "アーティファクト"
                             : "アーティファクト群");
-            if (u.uconduct.failed_wishes) {
-                Sprintf(eos(buf), "、うち%ld回失敗",
-                        u.uconduct.failed_wishes);
-            }
+        }
+        if (u.uconduct.failed_wishes) {
+            Sprintf(eos(buf), "、うち%ld回失敗",
+                    u.uconduct.failed_wishes);
         }
         you_have_X(buf);
 
