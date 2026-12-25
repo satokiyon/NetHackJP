@@ -274,6 +274,26 @@ def wrap_japanese_paragraph(text: str, target_width: int = TARGET_WIDTH, max_wid
             i = j
             continue
 
+        # 連続する分離禁止文字（―― や ……）は 1 トークンとして扱う
+        if ch in ("―", "…") and i + 1 < n and body[i + 1] == ch:
+            j = i + 1
+            while j < n and body[j] == ch:
+                j += 1
+            token = body[i:j]
+            tok_w = str_display_width(token)
+            if cur_w + tok_w <= target_width:
+                cur += token
+                cur_w += tok_w
+                i = j
+                continue
+            # 収まらない場合は次行の先頭へ（―― は行頭 OK）
+            if cur.strip():
+                lines.append(cur.rstrip())
+                cur = indent + token
+                cur_w = str_display_width(cur)
+                i = j
+                continue
+
         # 通常の1文字追加判定
         if cur_w + ch_w <= target_width:
             cur += ch
@@ -282,30 +302,47 @@ def wrap_japanese_paragraph(text: str, target_width: int = TARGET_WIDTH, max_wid
             continue
 
         # target_width を超える場合：行頭禁則文字なら上限 max_width までぶら下げ（追い込み）
-        if ch in LINE_START_FORBIDDEN and cur_w + ch_w <= max_width:
-            cur += ch
-            cur_w += ch_w
-            i += 1
-            # 連続する禁則文字（例: 。」 や ！？）も max_width 以内なら一緒に収める
-            while i < n and body[i] in LINE_START_FORBIDDEN and cur_w + char_display_width(body[i]) <= max_width:
-                cur += body[i]
-                cur_w += char_display_width(body[i])
-                i += 1
-            if i < n:
-                lines.append(cur.rstrip())
-                cur = indent
-                cur_w = str_display_width(indent)
+        if ch in LINE_START_FORBIDDEN:
+            # 連続する行頭禁則文字をまとめて取得
+            j = i
+            cluster = ""
+            cluster_w = 0
+            while j < n and body[j] in LINE_START_FORBIDDEN and not (
+                body[j] in ("―", "…") and j + 1 < n and body[j + 1] == body[j]
+            ):
+                cluster += body[j]
+                cluster_w += char_display_width(body[j])
+                j += 1
+            if cur_w + cluster_w <= max_width:
+                cur += cluster
+                cur_w += cluster_w
+                i = j
+                if i < n:
+                    lines.append(cur.rstrip())
+                    cur = indent
+                    cur_w = str_display_width(indent)
+                continue
+            # ぶら下げできない場合は、直前の非禁則文字1文字（＋直前の行末禁則文字）ごと次行へ追い出す
+            pushed = ""
+            while len(cur) > len(indent) + 1 and cur[-1] in LINE_START_FORBIDDEN:
+                pushed = cur[-1] + pushed
+                cur = cur[:-1]
+            if len(cur) > len(indent) + 1:
+                pushed = cur[-1] + pushed
+                cur = cur[:-1]
+            while len(cur) > len(indent) and cur[-1] in LINE_END_FORBIDDEN:
+                pushed = cur[-1] + pushed
+                cur = cur[:-1]
+            lines.append(cur.rstrip())
+            cur = indent + pushed + cluster
+            cur_w = str_display_width(cur)
+            i = j
             continue
 
         # 行末禁則文字（開き括弧等）が末尾にある場合は次の行へ追い出す
         pushed = ""
         while len(cur) > len(indent) and cur[-1] in LINE_END_FORBIDDEN:
             pushed = cur[-1] + pushed
-            cur = cur[:-1]
-
-        # 次の文字が行頭禁則で上限超過する場合、直前の1文字を次行へ追い出す
-        if ch in LINE_START_FORBIDDEN and not pushed and len(cur) > len(indent) + 1:
-            pushed = cur[-1]
             cur = cur[:-1]
 
         lines.append(cur.rstrip())
@@ -553,8 +590,8 @@ def run_checks(strict: bool = False) -> Tuple[List[str], List[str], Dict[str, in
                     else:
                         warnings.append(msg)
 
-                # 半角句読点チェック（[...] や英数字中のピリオドは除外）
-                cleaned = re.sub(r"\[\.\.\.\]", "", line)
+                # 半角句読点チェック（[...] や ... や英数字中のピリオドは除外）
+                cleaned = re.sub(r"\.\.\.", "", line)
                 cleaned = re.sub(r"[A-Za-z0-9]\.[A-Za-z0-9]", "", cleaned)
                 if re.search(r"[!?]", cleaned) or re.search(r"[^\x00-\x7F]\.", cleaned):
                     stats["halfwidth_punct"] += 1
