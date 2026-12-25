@@ -112,6 +112,9 @@
 | Patrician | 執政官 | ヴェティナリ卿の役職 |
 | Archchancellor | 学長 | 見えざる大学の長 |
 | Librarian | 司書 | オランウータンの司書（鳴き声: 「ウーク！」） |
+| Blind Io | 盲目のイオ / イオ | 神々の最高位（`src/pray.c` の神名表示と統一） |
+| The Lady | レディ | 幸運の女神（`src/pray.c` と統一） |
+| Offler | オフラー | ワニの神（`src/pray.c` と統一） |
 
 ### 4.2 主要キャラクター
 
