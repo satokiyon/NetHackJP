@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-30. */
 /* $NHDT-Header: NetHack 5.0 hackperm.c 2026/11/02_21:05:17 NetHack-5.0:1.137 $ */
 /* Copyright (c) Alex Smith, 2026. */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -10,6 +10,11 @@
 #include <sys/stat.h>
 #endif
 
+#ifndef O_NOFOLLOW
+#define NH_O_NOFOLLOW 0
+#else
+#define NH_O_NOFOLLOW O_NOFOLLOW
+#endif
 
 /* fopen() a file that belongs to the player rather than to NetHack, using
    the player's permissions */
@@ -104,7 +109,7 @@ fcreate_userfile(const char *filename)
     if (fd < 0 && errno == EEXIST) {
         /* not O_TRUNC; the contents need to be left alone until after the
            file has been checked */
-        fd = open(filename, O_WRONLY | O_NOFOLLOW | O_NONBLOCK, 0);
+        fd = open(filename, O_WRONLY | NH_O_NOFOLLOW | O_NONBLOCK, 0);
         if (fd >= 0)
             usable = (fstat(fd, &st) == 0 && S_ISREG(st.st_mode)
                       && st.st_uid == getuid() && st.st_nlink == 1
@@ -219,6 +224,8 @@ nh_surrender_privs(void)
 #endif
     return TRUE;
 }
+
+#undef NH_O_NOFOLOW
 
 /*hackperm.c*/
 

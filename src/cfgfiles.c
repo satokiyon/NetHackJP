@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-30. */
 /* $NHDT-Header: NetHack 5.0 cfgfiles.c 2026/10/10_01:02:03 NetHack-5.0:1.30 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -1631,9 +1631,18 @@ config_error_done(void)
     }
 #endif
     if (n) {
-        pline("\n%sに%d個のエラーがありました。\n",
+        char sysconf_name_always[BUFSZ];
+
+        sysconf_name_always[0] = '\0';
+        if (*config_error_data->source
+            && !strcmp(config_error_data->source, "sysconf")) {
+            Snprintf(sysconf_name_always, sizeof sysconf_name_always,
+                     " (\"%s\")", configfile);
+        }
+        pline("\n%s%sに%d個のエラーがありました。\n",
               *config_error_data->source ? config_error_data->source
-                                         : configfile, n);
+                                         : configfile,
+              sysconf_name_always[0] ? sysconf_name_always : "", n);
         wait_synch();
     }
     config_error_data = tmp->next;

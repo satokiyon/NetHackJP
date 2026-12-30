@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-30. */
 /* $NHDT-Header: NetHack 5.0 sndprocs.h 2026/09/30_14:47:34 NetHack-5.0:1.32 $ */
 /* Copyright (c) Michael Allison, 2022                                */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -226,7 +226,7 @@ SoundAchievement(0, sa2_xpleveldown, level);
 /* プレイヤー視点であり、ヒーロー視点ではない; Deaf 抑制なし */
 #define SoundeffectEvenIfDeaf(seid, vol) \
     do {                                                                      \
-        if (iflags.sounds && !soundprocs.sound_soundeffect                    \
+        if (iflags.sounds && soundprocs.sound_soundeffect                     \
           && ((soundprocs.sound_triggers & SOUND_TRIGGER_SOUNDEFFECTS) != 0)) \
             (*soundprocs.sound_soundeffect)(emptystr, (seid), (vol));         \
     } while(0)

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-15. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-30. */
 /* $NHDT-Header: NetHack 5.0 apply.c 2026/06/20_16:30:40 NetHack-5.0:1.486 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -3638,12 +3638,17 @@ use_royal_jelly(struct obj **optr)
     /* right now you can rub one royal jelly on an entire stack of eggs */
     eobj = getobj("rub the royal jelly on", jelly_ok, GETOBJ_PROMPT);
     if (!eobj) {
+        /* for split_it, unsplitobj() requires that obj be in invent;
+           for !split_it, obj was a single object; in both casea we want
+           to avoid merge since there might be some other inventory slot
+           containing jelly;
+           freeinv() updated perm_inv, addinv_nomerge() will too, then for
+           the split_it case update it again so the original stack shows
+           original count and the temporarily unmerged one goes away */
+        addinv_nomerge(obj);
         if (splitit) {
             (void) unsplitobj(obj);
             update_inventory(); /* freeinv() updated perminv w/ obj omitted */
-        } else {
-            /* this lump was already separate; pervent merge */
-            addinv_nomerge(obj); /* put unused lump back; updates perminv */
         }
         return ECMD_CANCEL;
     }

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-26. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-30. */
 /* $NHDT-Header: NetHack 5.0 invent.c 2026/06/20 16:30:52 NetHack-5.0:1.569 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Derek S. Ray, 2015. */
@@ -1927,6 +1927,7 @@ getobj(
     boolean cntgiven = FALSE;
     boolean msggiven = FALSE;
     boolean oneloop = FALSE;
+    boolean prompt_fixup = (gc.current_container && !strcmp(word, "stash"));
     Loot *sortedinvent, *srtinv;
     struct _cmd_queue cq, *cmdq;
     boolean need_more_cq = FALSE;
@@ -2072,10 +2073,18 @@ getobj(
     }
     /* when stashing into a container, name it in the prompt */
     contbuf[0] = '\0';
-    if (gc.current_container && !strcmp(word, "stash"))
-        (void) safe_qbuf(contbuf, "", "に何をしまいますか?",
-                         gc.current_container, doname, ansimpleoname,
-                         "それ");
+    if (prompt_fixup) {
+        char stash_sfx[QBUFSZ];
+
+        if (flags.menu_style != MENU_TRADITIONAL)
+            Strcpy(stash_sfx, "に何をしまいますか? ");
+        else
+            Snprintf(stash_sfx, sizeof stash_sfx,
+                     "に何をしまいますか? [%s または ?*]", buf);
+
+        (void) safe_qbuf(contbuf, "", stash_sfx,
+                         gc.current_container, doname, ansimpleoname, "それ");
+    }
     for (;;) {
         cnt = 0L;
         cntgiven = FALSE;
@@ -2099,8 +2108,10 @@ getobj(
         } else {
             if (!buf[0])
                 Strcat(qbuf, " [*]");
-            else
-                Sprintf(eos(qbuf), " [%s または ?*]", buf);
+            else if (!prompt_fixup)
+                /* "stash" has already appended choices with safe_qbuf() */
+                Snprintf(eos(qbuf), sizeof qbuf - strlen(qbuf),
+                         " [%s または ?*]", buf);
             ilet = yn_function(qbuf, (char *) 0, '\0', FALSE);
         }
         if (digit(ilet)) {

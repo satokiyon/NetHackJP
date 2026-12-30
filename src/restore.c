@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-22. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-30. */
 /* $NHDT-Header: NetHack 5.0 restore.c 2026/09/26_15:47:20 NetHack-5.0:1.274 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2009. */
@@ -985,6 +985,8 @@ dorecover(NHFILE *nhfp)
 
     run_timers(); /* expire all timers that have gone off while away */
     program_state.restoring = 0; /* affects bot() so clear before docrt() */
+    /* might be set by recover_savefile(); prevents checkpoints */
+    program_state.in_self_recover = FALSE;
 #ifdef INSURANCE
     /* first checkpoint of the restored session; every level file has been
        written and the current level has been read back in, so recover has

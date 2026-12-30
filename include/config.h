@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-30. */
 /* $NHDT-Header: NetHack 5.0 config.h 2026/09/30_14:47:34 NetHack-5.0:1.212 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2016. */
@@ -411,10 +411,10 @@
  *      SAVECONFIG.
  *      include the ability to select an option to save your current
  *      config settings out to a config file.
- *      Do not enable this option on a NetHack installation that
- *      requires setgid/setuid at this time.
+ *      Update for 5.0.1: Changes were made for 5.0.1 that should make this
+ *      much safer to enable now, but it is left out by default.
  */
-/* #define SAVECONFIG */     /* Be aware of security implications */
+/* #define SAVECONFIG */     /* Be aware of security implications of write */
 
 /*
  *      Data librarian.  Defining DLB places most of the support files into

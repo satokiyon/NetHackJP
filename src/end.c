@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-30. */
 /* $NHDT-Header: NetHack 5.0 end.c 2026/06/20_22:26:43 NetHack-5.0:1.353 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -109,14 +109,19 @@ done1(int sig_unused UNUSED)
 int
 done2(void)
 {
+    int c = 'n';
     boolean abandon_tutorial = FALSE;
 
     if (In_tutorial(&u.uz)
-        && y_n("チュートリアルを終了して通常プレイに戻りますか?") == 'y')
+        && y_n("チュートリアルを終了して通常プレイに戻りますか?") == 'y') {
         abandon_tutorial = TRUE;
+    } else {
+        c = paranoid_ynq(ParanoidQuit, "セーブせずに本当に終了しますか?", TRUE);
+        if (c == 'q')
+            done_stopprint++;
+    }
 
-    if (abandon_tutorial || !paranoid_query(
-            ParanoidQuit, "セーブせずに本当に終了しますか?")) {
+    if (abandon_tutorial || c == 'n') {
 #ifndef NO_SIGNAL
         (void) signal(SIGINT, (SIG_RET_TYPE) done1);
 #endif
@@ -140,8 +145,7 @@ done2(void)
     }
 
 #if (defined(UNIX) || defined(VMS) || defined(LATTICE))
-    if (wizard) {
-        int c;
+    if (wizard && c != 'q') {
 #ifdef VMS
         extern int debuggable; /* sys/vms/vmsmisc.c, vmsunix.c */
 

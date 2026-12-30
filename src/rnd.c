@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-04. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-30. */
 /* $NHDT-Header: NetHack 5.0 rnd.c 2026/06/20_22:26:43 NetHack-5.0:1.43 $ */
 /*      Copyright (c) 2004 by Robert Patrick Rankin               */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -129,16 +129,11 @@ rn2_on_display_rng(int x)
 int
 rn2(int x)
 {
-#if (NH_DEVEL_STATUS != NH_STATUS_RELEASED)
     if (x <= 0) {
         impossible("rn2(%d) attempted", x);
         return 0;
     }
-    x = RND(x);
-    return x;
-#else
     return RND(x);
-#endif
 }
 
 /* 0 <= rnl(x) < x; sometimes subtracting Luck;
@@ -148,12 +143,10 @@ rnl(int x)
 {
     int i, adjustment;
 
-#if (NH_DEVEL_STATUS != NH_STATUS_RELEASED)
     if (x <= 0) {
         impossible("rnl(%d) attempted", x);
         return 0;
     }
-#endif
 
     adjustment = Luck;
     if (x <= 15) {
@@ -189,12 +182,10 @@ rnl(int x)
 int
 rnd(int x)
 {
-#if (NH_DEVEL_STATUS != NH_STATUS_RELEASED)
     if (x <= 0) {
         impossible("rnd(%d) attempted", x);
         return 1;
     }
-#endif
     x = RND(x) + 1;
     return x;
 }
@@ -211,12 +202,10 @@ d(int n, int x)
 {
     int tmp = n;
 
-#if (NH_DEVEL_STATUS != NH_STATUS_RELEASED)
     if (x < 0 || n < 0 || (x == 0 && n != 0)) {
         impossible("d(%d,%d) attempted", n, x);
         return 1;
     }
-#endif
     while (n--)
         tmp += RND(x);
     return tmp; /* Alea iacta est. -- J.C. */
