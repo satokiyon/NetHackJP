@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-17. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2027-01-01. */
 /* $NHDT-Header: NetHack 5.0 botl.c 2026/06/20_16:30:42 NetHack-5.0:1.289 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2006. */
@@ -958,7 +958,7 @@ armor_status(char *armbuf)
     }
     /*
      * Add a hint about MC by appending a plus sign if that's augmented.
-     * Bug:  we should modfiy magical_negation() to return extra info and
+     * Bug:  we should modify magical_negation() to return extra info and
      * call it to scan whole inventory looking for sources of protection.
      * This is a hack for efficiency to avoid that during status updates.
      */

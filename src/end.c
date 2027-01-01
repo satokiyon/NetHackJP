@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-30. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2027-01-01. */
 /* $NHDT-Header: NetHack 5.0 end.c 2026/06/20_22:26:43 NetHack-5.0:1.353 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -109,14 +109,28 @@ done1(int sig_unused UNUSED)
 int
 done2(void)
 {
+    static const char really_quit[] = "セーブせずに本当に終了しますか?";
     int c = 'n';
     boolean abandon_tutorial = FALSE;
 
     if (In_tutorial(&u.uz)
         && y_n("チュートリアルを終了して通常プレイに戻りますか?") == 'y') {
         abandon_tutorial = TRUE;
+    } else if (!wizard) {
+        /* "Really quit?" in normal play: by excluding 'q' from the expected
+           choices, ESC will be treated as 'n' rather than 'q'; #quit q
+           will stay waiting for 'y' or 'n'; #quit ESC will resume play */
+        if (paranoid_query(ParanoidQuit, really_quit))
+            c = 'y';
+        else
+            pline1(Never_mind);
     } else {
-        c = paranoid_ynq(ParanoidQuit, "セーブせずに本当に終了しますか?", TRUE);
+        /* "Really quit?" in wizard mode: #quit q or #quit ESC (and #quit 'y',
+           of course) will exit without saving; #quit n will resume play;
+           'n' will be shown as the default response and apply if <space> or
+           <return> gets typed but won't apply as player might expect for
+           ESC */
+        c = paranoid_ynq(ParanoidQuit, really_quit, TRUE);
         if (c == 'q')
             done_stopprint++;
     }
@@ -125,7 +139,8 @@ done2(void)
 #ifndef NO_SIGNAL
         (void) signal(SIGINT, (SIG_RET_TYPE) done1);
 #endif
-        clear_nhwindow(WIN_MESSAGE);
+        if (abandon_tutorial)
+            clear_nhwindow(WIN_MESSAGE);
         curs_on_u();
         wait_synch();
         if (gm.multi > 0)

@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2027-01-01. */
 /* $NHDT-Header: NetHack 5.0 dungeon.c 2026/11/02_21:05:17 NetHack-5.0:1.243 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -1769,6 +1769,8 @@ ceiling(coordxy x, coordxy y)
         what = "上の炎";
     else if (In_quest(&u.uz))
         /* just in case; try to avoid in caller if you can */
+        /* Note: there is code in trap.c that checks for
+         * "上空" (upstream: "expanse") for this variation */
         what = "上空";
     else if (Underwater)
         what = "水面";

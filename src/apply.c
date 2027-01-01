@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-30. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2027-01-01. */
 /* $NHDT-Header: NetHack 5.0 apply.c 2026/06/20_16:30:40 NetHack-5.0:1.486 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2012. */
@@ -3639,7 +3639,7 @@ use_royal_jelly(struct obj **optr)
     eobj = getobj("rub the royal jelly on", jelly_ok, GETOBJ_PROMPT);
     if (!eobj) {
         /* for split_it, unsplitobj() requires that obj be in invent;
-           for !split_it, obj was a single object; in both casea we want
+           for !split_it, obj was a single object; in both cases we want
            to avoid merge since there might be some other inventory slot
            containing jelly;
            freeinv() updated perm_inv, addinv_nomerge() will too, then for

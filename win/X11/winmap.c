@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-05. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2027-01-01. */
 /* $NHDT-Header: NetHack 5.0 winmap.c 2026/06/20_16:31:49 NetHack-5.0:1.86 $ */
 /* Copyright (c) Dean Luick, 1992                                 */
 /* NetHack may be freely redistributed.  See license for details. */
@@ -196,7 +196,7 @@ X11_print_glyph(
             color = nhcolor | NH_ENHANCED_COLOR;
         if (colordif != 0)
             color |= NH_INVERSE_COLOR;
-        
+
         if (*co_ptr != color) {
             *co_ptr = color;
             if (!map_info->is_tile)
@@ -333,7 +333,6 @@ init_tiles(struct xwindow *wp)
     Screen *screen = DefaultScreenOfDisplay(dpy);
     struct map_info_t *map_info = (struct map_info_t *) 0;
     struct tile_map_info_t *tile_info = (struct tile_map_info_t *) 0;
-    unsigned int image_height = 0, image_width = 0;
     boolean result = TRUE;
     XGCValues values;
     XtGCMask mask;
@@ -412,8 +411,8 @@ init_tiles(struct xwindow *wp)
         tile_info->square_width = tile_width;
         tile_info->square_ascent = 0;
         tile_info->square_lbearing = 0;
-        tile_info->image_width = image_width;
-        tile_info->image_height = image_height;
+        tile_info->image_width = tile_image->width;
+        tile_info->image_height = tile_image->height;
     }
 
     return result;

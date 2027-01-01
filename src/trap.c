@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-22. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2027-01-01. */
 /* $NHDT-Header: NetHack 5.0 trap.c 2026/11/02_21:05:17 NetHack-5.0:1.653 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Robert Patrick Rankin, 2013. */
@@ -1385,9 +1385,15 @@ trapeffect_rocktrap(
     boolean harmless = FALSE;
 
     if (mtmp == &gy.youmonst) {
+        const char *what_is_above = ceiling(u.ux, u.uy);
+
         if (trap->once && trap->tseen && !rn2(15)) {
-            pline("%sの落とし戸が開いたが、何も落ちてこなかった!",
-                  ceiling(u.ux, u.uy));
+            if (!strcmp(what_is_above, "上空")) {
+                pline("間欠泉が突然噴き上げたが、あなたは無傷だった!");
+            } else {
+                pline("%sの落とし戸が開いたが、何も落ちてこなかった!",
+                      what_is_above);
+            }
             deltrap(trap);
             newsym(u.ux, u.uy);
         } else {
@@ -1398,8 +1404,13 @@ trapeffect_rocktrap(
             otmp = t_missile(ROCK, trap);
             place_object(otmp, u.ux, u.uy);
 
-            pline("%sの落とし戸が開き、%sが%sに落ちてきた!",
-                ceiling(u.ux, u.uy), xname(otmp), jp_body_part(HEAD));
+            if (!strcmp(what_is_above, "上空")) {
+                pline("間欠泉が突然%sを噴き上げ、それが%sに落ちてきた!",
+                      xname(otmp), jp_body_part(HEAD));
+            } else {
+                pline("%sの落とし戸が開き、%sが%sに落ちてきた!",
+                      what_is_above, xname(otmp), jp_body_part(HEAD));
+            }
             if (uarmh) {
                 /* normally passes_rocks() would protect against a falling
                    rock, but not when wearing a helmet */
