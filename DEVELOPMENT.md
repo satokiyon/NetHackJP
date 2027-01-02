@@ -1,4 +1,4 @@
-<!-- Modified by NetHackJP contributor @satokiyon; latest change date: 2026-11-24. -->
+<!-- Modified by NetHackJP contributor @satokiyon; latest change date: 2027-01-02. -->
 <!--
   IMPORTANT POLICY FOR NetHackJP-ONLY MODIFICATIONS
   =================================================
@@ -627,6 +627,8 @@ Xaw AsciiText の `XtNinternational=True` は WSLg/XWayland + fcitx5 構成で I
 * **対応ファイル**: `include/global.h`、`src/options.c`
 * **アップストリーム追従手順**:
   上流 NetHack-5.0 で `PL_FSIZ` の拡張やフルーツ名重複判定の変更が入った場合、本独自拡張の差分（64 拡張と日本語プレフィックス処理）を維持しつつ追従する。
+* **セーブデータ互換性への影響**:
+  `PL_FSIZ` の拡張に伴う本家 NetHack とのセーブ・bones・チェックポイント互換性の詳細については、[docs/save-compatibility.md](docs/save-compatibility.md) を参照。
 
 ### 19. 主人公・ペット・フルーツ等の名前設定におけるバイト数上限と文字数制限の仕様
 

@@ -122,6 +122,7 @@ sys/lib/
 !/docs/wizloadlua_guide.md
 !/docs/guidebook-translation-guide-ja.md
 !/docs/input_guide_jp.md
+!/docs/save-compatibility.md
 !/docs/scripts/
 !/docs/scripts/**
 

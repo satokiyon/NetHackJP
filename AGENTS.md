@@ -1,4 +1,4 @@
-<!-- Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-25. -->
+<!-- Modified by NetHackJP contributor @satokiyon; latest change date: 2027-01-02. -->
 <!-- agent-ninja-START -->
 ## Agent Skills
 
@@ -10,6 +10,7 @@
 ## 関連ドキュメント（詳細リファレンス）
 
 - 設計・独自拡張一覧: `DEVELOPMENT.md`（特に §4）
+- セーブデータ互換性リファレンス: `docs/save-compatibility.md`
 - 翻訳ガイドライン: `docs/translation-instructions-ja.md`
 - 翻訳作業スキル: `.github/skills/nethackjp-message-translation/SKILL.md`
 - X11 XIM 詳細: `XIM-IMPLEMENTATION-PLAN.md`

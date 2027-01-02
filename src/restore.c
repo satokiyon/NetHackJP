@@ -1,4 +1,4 @@
-/* Modified by NetHackJP contributor @satokiyon; latest change date: 2026-12-30. */
+/* Modified by NetHackJP contributor @satokiyon; latest change date: 2027-01-02. */
 /* $NHDT-Header: NetHack 5.0 restore.c 2026/09/26_15:47:20 NetHack-5.0:1.274 $ */
 /* Copyright (c) Stichting Mathematisch Centrum, Amsterdam, 1985. */
 /*-Copyright (c) Michael Allison, 2009. */
@@ -624,7 +624,7 @@ restgamestate(NHFILE *nhfp)
     }
     role_init(); /* Reset the initial role, race, gender, and alignment */
 #ifdef AMII_GRAPHICS
-                pline("このセーブデータはあなたのものではありません。");
+    amii_setpens(amii_numcolors); /* use colors from save file */
 #endif
 #endif /* !SFCTOOL */
     Sfi_long(nhfp, &svw.wreserve, "wreserve");
